@@ -1,33 +1,91 @@
-# LangChain RAG Chatbot 🤖
+# RAG Chatbot - Web Application 🤖
 
-A production-ready **Retrieval-Augmented Generation (RAG)** chatbot that answers questions based on custom documents using LangChain, ChromaDB, and Google Gemini API.
+A modern **Retrieval-Augmented Generation (RAG)** chatbot with **Streamlit** frontend and **FastAPI** backend. Ask questions about your documents using AI-powered retrieval.
+
+---
+
+## 📖 **📖 Start Here: Read [docs/00_START_HERE.md](docs/00_START_HERE.md) First!** 
+
+All documentation has been organized in the `docs/` folder:
+- **[00_START_HERE.md](docs/00_START_HERE.md)** ⭐ Complete overview  
+- **[QUICKSTART.md](docs/QUICKSTART.md)** ⚡ 5-minute setup
+- **[SETUP.md](docs/SETUP.md)** 📚 Detailed instructions
+- **[ARCHITECTURE.md](docs/ARCHITECTURE.md)** 🏗️ System design
+
+---
+
+## ⚡ Quick Start (4 Steps)
+
+```bash
+# 1. Install dependencies
+pip install -r requirements.txt
+
+# 2. Create .env with your API key
+echo GEMINI_API_KEY=your_key_here > .env
+
+# 3. Start backend (Terminal 1)
+run_backend.bat
+
+# 4. Start frontend (Terminal 2)  
+run_frontend.bat
+
+# Open browser
+http://localhost:8501
+```
+
+Get free API key: https://ai.google.dev/
+
+---
 
 ## 🎯 Features
 
-✅ **RAG Pipeline** - Retrieves relevant documents before generating answers
-✅ **ChromaDB** - Fast vector database for semantic search
-✅ **Gemini 2.5 Flash** - Latest Google LLM for answer generation
-✅ **HuggingFace Embeddings** - Local semantic embeddings (no external API)
-✅ **Chain-of-Thought** - Explicit reasoning for better accuracy
-✅ **Modular Architecture** - Clean, maintainable code structure
-✅ **Document Sourcing** - Shows where answers come from
-✅ **Production-Ready** - Includes error handling and logging
+✅ **Streamlit Frontend** - Modern, responsive web UI  
+✅ **FastAPI Backend** - High-performance REST API  
+✅ **RAG Pipeline** - Retrieves relevant documents before generating answers  
+✅ **ChromaDB** - Fast vector database for semantic search  
+✅ **Gemini LLM** - Google's latest language model for answer generation  
+✅ **HuggingFace Embeddings** - Local semantic embeddings (no external API)  
+✅ **CORS Enabled** - Frontend-backend communication  
+✅ **Document Sourcing** - Shows source documents with page numbers  
+✅ **Auto-Initialization** - Initialize pipeline from UI  
+✅ **Health Checks** - Real-time API status monitoring  
 
-## 📊 Project Stats
+---
 
-- **Documents Loaded**: 155 pages
-- **Text Chunks**: 795 chunks (500 chars each)
-- **Embedding Dimension**: 384-dimensional vectors
-- **Retrieval**: Top-3 most relevant documents
-- **LLM Model**: Gemini 2.5 Flash
-- **Infrastructure**: Python 3.12 + LangChain 0.1.14
+## 📁 Project Structure
 
-## 🚀 Quick Start
+```
+langchain/
+├── docs/              ← 📚 ALL DOCUMENTATION HERE
+├── backend/           ← ⚙️ FastAPI API server
+├── frontend/          ← 🎨 Streamlit web UI  
+├── legacy/            ← 📦 Old CLI files (not used)
+├── run_backend.bat/sh ← Start backend
+├── run_frontend.bat/sh← Start frontend
+├── notes.pdf          ← Your knowledge base
+└── .env               ← Your settings
+```
 
-### Prerequisites
-- Python 3.10+
-- Gemini API key (free from [ai.google.dev](https://ai.google.dev/))
-- 1GB free disk space
+---
+
+## 🔗 Quick Links
+
+| Link | Purpose |
+|------|---------|
+| http://localhost:8501 | Web UI |
+| http://localhost:8000 | API Server |
+| http://localhost:8000/docs | API Documentation |
+
+---
+
+## 📊 Architecture
+
+- **Frontend**: Streamlit (React-like UI framework)
+- **Backend**: FastAPI (async Python web framework)
+- **Database**: ChromaDB (vector database)
+- **Embeddings**: HuggingFace (local, no API calls)
+- **LLM**: Google Gemini 2.5 Flash
+- **Infrastructure**: Python 3.11+
 
 ### Installation
 
@@ -35,118 +93,200 @@ A production-ready **Retrieval-Augmented Generation (RAG)** chatbot that answers
 ```bash
 git clone https://github.com/yourusername/langchain-rag-chatbot.git
 cd langchain-rag-chatbot
-```
-
-2. **Create Virtual Environment**
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-```
-
 3. **Install Dependencies**
 ```powershell
 pip install -r requirements.txt
-pip install sentence-transformers google-generativeai
 ```
 
-4. **Configure API Key**
+4. **Configure Environment Variables**
+
+Create `.env` in project root:
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+PDF_PATH=notes.pdf
+```
+
+Get free Gemini API key: https://ai.google.dev/
+
+5. **Run the Application**
+
+**Terminal 1 - Backend:**
 ```powershell
-# Copy template
-Copy .env.example .env
-
-# Edit .env and add your Gemini API key
-# Get free API key from: https://ai.google.dev/
+run_backend.bat  # Windows
+# or
+bash run_backend.sh  # Unix/Linux/Mac
 ```
 
-5. **Run Chatbot**
+**Terminal 2 - Frontend:**
 ```powershell
-python main.py
+run_frontend.bat  # Windows
+# or
+bash run_frontend.sh  # Unix/Linux/Mac
 ```
 
-Then ask questions about your documents!
+Or manually:
 
+**Backend:**
+```powershell
+cd backend
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
-🤖 RAG Chatbot is ready! Ask questions about your notes.
-You: What is Python?
 
-⏳ Searching ChromaDB for relevant documents...
-
-🤖 Bot: Python is a high-level programming language...
-
-📚 Source Documents:
-  1. Page 45
-  2. Page 67
+**Frontend:**
+```powershell
+cd frontend
+streamlit run app.py
 ```
+
+6. **Access the Application**
+
+- **UI**: http://localhost:8501
+- **API**: http://localhost:8000
+- **API Docs**: http://localhost:8000/docs
+
+7. **Initialize & Chat**
+
+Click "Initialize RAG Pipeline" button in the sidebar, then start asking questions!
 
 ## 📁 Project Structure
 
 ```
-langchain-rag-chatbot/
-├── main.py                    # Entry point
-├── config.py                  # Configuration
-├── document_loader.py         # Step 1: Load PDFs
-├── chunker.py                 # Step 2: Split chunks
-├── embeddings_handler.py      # Step 3: Create embeddings
-├── vector_store.py            # Step 4: Store in ChromaDB
-├── llm_chain.py               # Steps 5-7: LLM + Retrieval
-├── chat_interface.py          # Step 8: Chat UI
-├── prompts/
-│   ├── system_prompt.txt      # LLM behavior instructions
-│   └── README.md              # Prompt documentation
-├── notes.pdf                  # Your knowledge base
-├── .env.example               # Config template
-├── requirements.txt           # Python dependencies
-├── PROJECT_STEPS.md           # Pipeline explanation
-├── PROJECT_STRUCTURE.md       # Architecture guide
-└── GITHUB_SETUP.md            # GitHub preparation
+langchain/
+├── backend/                      # FastAPI Backend
+│   ├── main.py                  # FastAPI app & routes
+│   ├── rag_service.py           # RAG pipeline manager
+│   ├── config.py                # Configuration
+│   ├── document_loader.py       # Step 1: Load PDFs
+│   ├── chunker.py               # Step 2: Split chunks
+│   ├── embeddings_handler.py    # Step 3: Create embeddings
+│   ├── vector_store.py          # Step 4: Store in ChromaDB
+│   ├── llm_chain.py             # Steps 5-7: LLM + Retrieval
+│   └── requirements.txt
+├── frontend/                     # Streamlit Frontend
+│   ├── app.py                   # Streamlit UI
+│   └── requirements.txt
+├── .env                         # Environment variables
+├── requirements.txt             # All dependencies
+├── run_backend.bat              # Windows: Run backend
+├── run_backend.sh               # Unix: Run backend
+├── run_frontend.bat             # Windows: Run frontend
+├── run_frontend.sh              # Unix: Run frontend
+├── notes.pdf                    # Your knowledge base
+├── PROJECT_STEPS.md             # Pipeline explanation
+├── PROJECT_STRUCTURE.md         # Architecture guide
+└── README.md                    # This file
 ```
-
-See [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) for detailed architecture.
 
 ## 🔄 RAG Pipeline
 
 ```
-User Question
-    ↓
-[Document Loading] → Load PDFs
-    ↓
-[Chunking] → Split into 795 chunks
-    ↓
-[Embeddings] → Create 384-dim vectors (HuggingFace)
-    ↓
-[Vector Storage] → Store in ChromaDB
-    ↓
-User asks: "What is Python?"
-    ↓
-[Embedding] → Convert question to vector
-    ↓
-[Retrieval] → Search ChromaDB (top-3 similar)
-    ↓
-[LLM] → Gemini 2.5 Flash generates answer
-    ↓
-[Output] → Display answer + sources
+1. Document Loading
+   └─ Load PDF from PDF_PATH
+   
+2. Text Chunking  
+   └─ Split into ~500 char chunks with overlap
+   
+3. Embedding Generation
+   └─ Convert chunks to 384-dim vectors (HuggingFace)
+   
+4. Vector Storage
+   └─ Store embeddings in ChromaDB
+   
+5. User Query
+   ├─ Frontend sends question to backend API
+   │
+   ├─ Backend converts question to embedding
+   │
+   ├─ ChromaDB retrieves top-3 similar chunks
+   │
+   ├─ Gemini LLM generates answer from context
+   │
+   └─ Return answer + sources to frontend
+   
+6. Display Results
+   └─ Streamlit shows answer and source documents
 ```
 
 ## 🛠️ Technologies Used
 
-| Component | Technology | Why? |
-|-----------|-----------|------|
-| Framework | LangChain 0.1.14 | Orchestrates RAG pipeline |
-| Embeddings | HuggingFace (all-MiniLM-L6-v2) | Fast, free, local |
-| Vector DB | ChromaDB 0.4.24 | Lightweight, persistent |
-| LLM | Gemini 2.5 Flash | Latest, fast, free tier |
-| PDF Parser | PyPDF 4.0.1 | Reliable PDF reading |
-| Language | Python 3.12 | Modern, stable |
+| Component | Technology | Purpose |
+|-----------|-----------|---------|
+| Backend | FastAPI | RESTful API server |
+| Frontend | Streamlit | Web UI |
+| Framework | LangChain | RAG orchestration |
+| Embeddings | HuggingFace | Local embeddings |
+| Vector DB | ChromaDB | Semantic search |
+| LLM | Gemini 2.5 Flash | Answer generation |
+| PDF Parser | PyPDF | Document loading |
 
-## 💡 Key Concepts
+## 📡 API Endpoints
 
-### RAG (Retrieval-Augmented Generation)
-Combines document retrieval with LLM generation. LLM answers based on actual documents instead of training data, reducing hallucinations.
+### Health & Status
+- `GET /` - Root endpoint
+- `GET /health` - Health check
+- `GET /api/status` - RAG pipeline status
 
-### Embeddings
-Numerical representations (vectors) of text that capture semantic meaning. Similar texts have similar embeddings, enabling similarity-based search.
+### RAG Operations
+- `POST /api/initialize` - Initialize RAG pipeline
+- `POST /api/query` - Query RAG chatbot
 
-### Vector Database (ChromaDB)
+**Query Request:**
+```json
+{
+  "question": "What is machine learning?"
+}
+```
+
+**Query Response:**
+```json
+{
+  "answer": "Machine learning is a subset of AI that...",
+  "sources": [
+    {
+      "content": "Machine learning enables computers to learn...",
+      "page": 42
+    }
+  ]
+}
+```
+
+## 🎯 Streamlit Features
+
+✅ **Chat Interface** - Familiar conversation UI  
+✅ **Source Documents** - View retrieved documents  
+✅ **Health Status** - Real-time backend status  
+✅ **One-Click Init** - Initialize pipeline from UI  
+✅ **Chat History** - Maintain conversation context  
+✅ **Clear History** - Start fresh conversations  
+✅ **Error Handling** - Clear error messages  
+✅ **Responsive Design** - Works on mobile & desktop  
+
+## ⚙️ Configuration
+
+Edit `.env` to customize behavior:
+
+```env
+# API Key (Required)
+GEMINI_API_KEY=sk-...
+
+# Documents
+PDF_PATH=notes.pdf
+CHUNK_SIZE=500
+CHUNK_OVERLAP=100
+
+# Vector Database
+CHROMA_DB_PATH=chroma_db
+CHROMA_COLLECTION_NAME=notes_collection
+
+# Retrieval
+RETRIEVAL_K=3
+
+# LLM Behavior
+TEMPERATURE=0.7
+
+# Frontend
+API_BASE_URL=http://localhost:8000
+```
 Stores embeddings and enables fast similarity search. When user asks a question, we search the vector database for similar document chunks.
 
 ### Chain-of-Thought

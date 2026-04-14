@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Backend.Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - PDF_PATH=${PDF_PATH:-notes.pdf}
+      - CHUNK_SIZE=${CHUNK_SIZE:-500}
+      - CHUNK_OVERLAP=${CHUNK_OVERLAP:-100}
+      - CHROMA_DB_PATH=${CHROMA_DB_PATH:-chroma_db}
+      - RETRIEVAL_K=${RETRIEVAL_K:-3}
+      - TEMPERATURE=${TEMPERATURE:-0.7}
+    volumes:
+      - ./backend:/app/backend
+      - ./notes.pdf:/app/notes.pdf
+      - ./chroma_db:/app/chroma_db
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8000
+    networks:
+      - rag-network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Frontend.Dockerfile
+    ports:
+      - "8501:8501"
+    environment:
+      - API_BASE_URL=http://backend:8000
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app/frontend
+    command: streamlit run frontend/app.py --server.port=8501 --server.address=0.0.0.0
+    networks:
+      - rag-network
+
+networks:
+  rag-network:
+    driver: bridge
